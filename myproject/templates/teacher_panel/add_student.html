@@ -1,0 +1,62 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Add Student{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto">
+        
+        <div class="mb-6">
+            <a href="{% url 'teacher_panel:dashboard' %}" class="text-purple-600 hover:text-purple-700 font-medium inline-flex items-center gap-2">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Back to Dashboard
+            </a>
+        </div>
+        
+        <div class="bg-white rounded-xl card-shadow p-8 animate-fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Add New Student</h2>
+            
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                
+                <div>
+                    <label for="roll" class="block text-gray-700 font-semibold mb-2">Roll Number *</label>
+                    <input type="text" id="roll" name="roll" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none transition" placeholder="e.g., 2024001">
+                </div>
+                
+                <div>
+                    <label for="name" class="block text-gray-700 font-semibold mb-2">Student Name *</label>
+                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none transition" placeholder="e.g., John Doe">
+                </div>
+                
+                <div>
+                    <label for="department" class="block text-gray-700 font-semibold mb-2">Department *</label>
+                    <input type="text" id="department" name="department" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none transition" placeholder="e.g., Computer Science">
+                </div>
+                
+                <div>
+                    <label for="subject" class="block text-gray-700 font-semibold mb-2">Subject *</label>
+                    <input type="text" id="subject" name="subject" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none transition" placeholder="e.g., Database Management">
+                </div>
+                
+                <div>
+                    <label for="amount" class="block text-gray-700 font-semibold mb-2">Fee Amount *</label>
+                    <input type="number" step="0.01" id="amount" name="amount" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none transition" placeholder="e.g., 5000.00">
+                </div>
+                
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 btn-primary text-white py-3 rounded-lg font-semibold text-lg">
+                        Add Student
+                    </button>
+                    <a href="{% url 'teacher_panel:dashboard' %}" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 rounded-lg font-semibold text-lg text-center transition">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Upload Excel{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto">
+        
+        <div class="mb-6">
+            <a href="{% url 'teacher_panel:dashboard' %}" class="text-purple-600 hover:text-purple-700 font-medium inline-flex items-center gap-2">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Back to Dashboard
+            </a>
+        </div>
+        
+        <div class="bg-white rounded-xl card-shadow p-8 animate-fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Upload Excel File</h2>
+            
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-lg p-6 mb-6">
+                <h3 class="font-bold text-blue-800 mb-3 flex items-center gap-2">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Excel File Requirements
+                </h3>
+                <ul class="list-disc list-inside text-blue-700 space-y-1">
+                    <li>File must be in .xlsx or .xls format</li>
+                    <li>Required columns: <strong>Roll, Department, Name, Subject, Amount</strong></li>
+                    <li>Column names must match exactly (case-sensitive)</li>
+                    <li>Existing records with same roll number will be updated</li>
+                </ul>
+            </div>
+            
+            <form method="post" enctype="multipart/form-data" class="space-y-6">
+                {% csrf_token %}
+                
+                <div>
+                    <label for="excel_file" class="block text-gray-700 font-semibold mb-3">
+                        Select Excel File *
+                    </label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-purple-500 transition">
+                        <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                        <input 
+                            type="file" 
+                            id="excel_file" 
+                            name="excel_file" 
+                            accept=".xlsx,.xls"
+                            required
+                            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100"
+                        >
+                    </div>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 btn-primary text-white py-3 rounded-lg font-semibold text-lg">
+                        Upload & Import
+                    </button>
+                    <a href="{% url 'teacher_panel:dashboard' %}" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 rounded-lg font-semibold text-lg text-center transition">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}
